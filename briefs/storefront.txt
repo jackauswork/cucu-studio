@@ -1,0 +1,17 @@
+Build the complete ecommerce storefront described below in THIS folder. Work file by file, and at the end run `npm run build` and fix anything that fails.
+
+PRODUCT DATA — create data/products.json with exactly 12 records for a digital-download shop called "Cuc Cu Studio" (Australian teacher-author store). Each record: id, slug, title, subject (one of "U.S. History", "World History", "Psychology", "Exam Prep"), price (AUD number), oldPrice, rating, reviews, sales, tags[], cover (path under /covers/), blurb (2 sentences, real selling copy), includes[] (5-7 concrete deliverables: PDF page counts, answer keys, editable files).
+
+PAGES
+1. index.html — catalogue: sticky header with logo, nav, cart badge; hero with one-sentence promise; search input; subject filter chips; sort select (price low/high, rating, best selling); responsive product grid; each card shows cover, subject pill, title, blurb, rating stars, sales count, price with oldPrice struck through, "View" link.
+2. product.html — reads ?slug=; gallery, breadcrumb, long description, includes list, price block, quantity, add to cart, "what you get" table, related products.
+3. cart.html — line items with qty +/-, remove, subtotal, promo code CUCU10 (10% off), shipping note (digital = free), checkout form (name, email, card fields as dummy) with real client-side validation messages, order confirmation panel.
+
+CODE
+- src/store.js — cart state in localStorage, add/remove/setQty/clear, promo logic, totals, subscribe().
+- src/app.js — rendering for all three pages, search/filter/sort, router by data-page on body.
+- src/style.css — one design system: CSS custom properties (colour, spacing, radius, shadow), fluid type scale, sticky header, dark editorial palette, cards with hover lift, focus-visible rings, mobile-first breakpoints, prefers-reduced-motion.
+- Vite multi-page config in vite.config.js (three inputs).
+- No frameworks, no lorem ipsum, no placeholder images: generate inline SVG covers in /public/covers/*.svg (12 files, distinct subject colours) so the grid looks real.
+
+Finally run `npm run build`, then `git add -A && git commit -m "feat: catalogue, product, cart with promo and checkout validation"`.

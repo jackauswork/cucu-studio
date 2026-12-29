@@ -1,0 +1,9 @@
+Now upgrade the covers to real generated artwork. Write scripts/gen-covers.mjs (Node 22, no dependencies) that:
+- reads data/products.json,
+- for each product POSTs to https://thinkingjack.com/v1/images/generations with model "thinkingJack8", size "1024x1024", and a prompt built from the product title + subject + a consistent house style ("editorial poster, muted olive and cream palette, letterpress texture, no text"),
+- reads the API key from process.env.THINKINGJACK_API_KEY,
+- takes b64_json from the response and writes public/covers-hi/<slug>.png,
+- retries twice on failure, logs "ok <slug>" per image,
+- then rewrites data/products.json cover fields to /covers-hi/<slug>.png.
+
+Add an npm script "covers": "node scripts/gen-covers.mjs". Run it for the first 4 products only (add a --limit flag) so it finishes fast, then print a summary. Do not commit yet.
