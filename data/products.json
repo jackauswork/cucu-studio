@@ -1,14 +1,316 @@
 [
-  {"id":"cc-01","slug":"american-revolution-source-pack","title":"American Revolution: Primary Source Pack","subject":"U.S. History","price":12.5,"oldPrice":16,"rating":4.9,"reviews":128,"sales":1840,"tags":["primary sources","middle school","printable"],"cover":"/covers/american-revolution.svg","blurb":"Bring the founding era to life with carefully chosen voices from the Revolution. Students weigh evidence, compare perspectives, and build a claim they can defend.","includes":["32-page printable student workbook PDF","8 annotated primary source excerpts","Teacher answer key with sample responses","Editable Google Slides lesson deck","4-page assessment and rubric","Vocabulary cards and timeline activity"]},
-  {"id":"cc-02","slug":"civil-war-perspectives","title":"Civil War: Perspectives & Turning Points","subject":"U.S. History","price":14,"oldPrice":18,"rating":4.8,"reviews":96,"sales":1320,"tags":["civil war","analysis","grades 7-10"],"cover":"/covers/civil-war.svg","blurb":"Move beyond a dates-and-battles approach with sources that reveal the people and choices behind the conflict. Structured analysis prompts help every learner connect turning points to lasting change.","includes":["38-page student packet PDF","10 primary source and map activities","Complete answer key","Editable lesson slides","6-page unit test with key","Differentiated reading support sheets"]},
-  {"id":"cc-03","slug":"civil-rights-movement-inquiry","title":"Civil Rights Movement Inquiry Unit","subject":"U.S. History","price":18,"oldPrice":24,"rating":5,"reviews":142,"sales":2210,"tags":["civil rights","inquiry","project"],"cover":"/covers/civil-rights.svg","blurb":"Students investigate how ordinary people organized for extraordinary change through speeches, photographs, and firsthand accounts. A clear inquiry arc ends with a polished evidence-based museum exhibit.","includes":["46-page inquiry workbook PDF","12 source cards with guiding questions","Teacher guide and full answer key","Editable exhibit-planning templates","8-page assessment rubric pack","3 editable presentation slide layouts","Family-facing project overview"]},
-  {"id":"cc-04","slug":"ancient-egypt-civilization","title":"Ancient Egypt: Civilization Study","subject":"World History","price":11,"oldPrice":14.5,"rating":4.7,"reviews":84,"sales":1090,"tags":["ancient history","stations","grades 5-8"],"cover":"/covers/egypt.svg","blurb":"Take students from the Nile to the afterlife with vivid, readable stations built for active discovery. Each task connects a fascinating artifact to the society that made it.","includes":["30-page printable station booklet PDF","7 artifact analysis station cards","Teacher answer key","Editable station direction slides","5-page quiz with answer key","Student reflection and exit ticket sheets"]},
-  {"id":"cc-05","slug":"world-war-two-global-conflict","title":"World War II: A Global Conflict","subject":"World History","price":16.5,"oldPrice":21,"rating":4.9,"reviews":117,"sales":1675,"tags":["world war two","maps","sources"],"cover":"/covers/wwii.svg","blurb":"Help students see the global scope of World War II through maps, testimony, and turning-point investigations. Thoughtful framing makes complex events accessible while keeping human experience at the center.","includes":["42-page student unit PDF","9 map and source analysis tasks","Teacher guide with answer key","Editable lecture and review slides","7-page unit assessment with key","Timeline and vocabulary review cards"]},
-  {"id":"cc-06","slug":"silk-road-cultural-exchange","title":"The Silk Road: Exchange & Encounter","subject":"World History","price":9.5,"oldPrice":12,"rating":4.8,"reviews":73,"sales":910,"tags":["trade","culture","project based"],"cover":"/covers/silk-road.svg","blurb":"Trace the movement of goods, beliefs, and inventions across a network that linked distant communities. A hands-on route challenge turns cultural exchange into an experience students remember.","includes":["26-page student activity PDF","6 route and trade simulation cards","Answer key and teacher setup guide","Editable map annotation file","4-page assessment with key","Printable merchant role cards"]},
-  {"id":"cc-07","slug":"social-psychology-classroom-lab","title":"Social Psychology: Classroom Lab","subject":"Psychology","price":13.5,"oldPrice":17,"rating":4.9,"reviews":105,"sales":1410,"tags":["social psychology","experiments","high school"],"cover":"/covers/social-psychology.svg","blurb":"Make classic social psychology concepts tangible with ethical, classroom-safe mini investigations. Students gather observations, examine bias, and practice explaining behavior with evidence.","includes":["34-page lab workbook PDF","5 classroom-safe investigation protocols","Teacher answer key and discussion notes","Editable data collection sheets","6-page concept check with key","Consent and debriefing scripts"]},
-  {"id":"cc-08","slug":"brain-and-behavior-unit","title":"Brain & Behavior: Intro Psychology","subject":"Psychology","price":15,"oldPrice":19.5,"rating":4.8,"reviews":92,"sales":1180,"tags":["neuroscience","brain","intro psychology"],"cover":"/covers/brain.svg","blurb":"Give students a clear visual foundation for neurons, brain regions, and the ways biology shapes behavior. Short retrieval tasks and case studies keep the science active and connected to everyday life.","includes":["40-page illustrated student packet PDF","8 brain diagram and case study activities","Teacher answer key","Editable slide deck with 28 slides","5-page review and test with key","Printable neuron and brain-region cards"]},
-  {"id":"cc-09","slug":"developmental-psychology-through-life","title":"Developmental Psychology: Through Life","subject":"Psychology","price":12,"oldPrice":15.5,"rating":4.7,"reviews":68,"sales":870,"tags":["development","case studies","psychology"],"cover":"/covers/development.svg","blurb":"Explore how people grow and change through carefully scaffolded cases from infancy to adulthood. Students compare major theories and use them to interpret realistic situations.","includes":["32-page case study workbook PDF","7 lifespan scenario cards","Teacher guide and answer key","Editable comparison chart files","4-page unit quiz with key","Theory review and vocabulary sheets"]},
-  {"id":"cc-10","slug":"psychology-exam-review-toolkit","title":"Psychology Exam Review Toolkit","subject":"Exam Prep","price":19,"oldPrice":25,"rating":5,"reviews":156,"sales":2490,"tags":["exam review","psychology","study skills"],"cover":"/covers/exam-psych.svg","blurb":"Turn scattered revision into a confident plan with retrieval practice, topic checks, and timed writing support. Students can see what they know and target what needs another look.","includes":["58-page exam review workbook PDF","12 topic-based retrieval quizzes","Complete answer key and explanations","Editable revision planner spreadsheet","6 timed-response prompts with rubric","Printable flashcards for 90 key terms","Teacher progress tracker"]},
-  {"id":"cc-11","slug":"u-s-history-exam-cram","title":"U.S. History Exam Cram & Practice","subject":"Exam Prep","price":17.5,"oldPrice":23,"rating":4.9,"reviews":121,"sales":1930,"tags":["U.S. history","exam prep","practice"],"cover":"/covers/exam-us.svg","blurb":"Build exam-day fluency with focused content reviews, source-based practice, and realistic timed tasks. Every question includes a clear key so students can learn from each attempt.","includes":["52-page review and practice PDF","10 source-based question sets","Answer key with worked examples","Editable study schedule spreadsheet","2 full-length practice sections","Printable chronology and concept cards"]},
-  {"id":"cc-12","slug":"world-history-exam-essentials","title":"World History Exam Essentials","subject":"Exam Prep","price":16,"oldPrice":20.5,"rating":4.8,"reviews":89,"sales":1260,"tags":["world history","exam prep","review"],"cover":"/covers/exam-world.svg","blurb":"Review the big patterns in world history while sharpening the evidence skills exam questions demand. Compact topic maps and purposeful practice make revision manageable in class or at home.","includes":["48-page exam essentials PDF","8 thematic review maps","Teacher answer key and scoring notes","Editable revision slides","2 timed source analysis tasks","Printable self-check tracker"]}
+  {
+    "id": "cc-01",
+    "slug": "american-revolution-source-pack",
+    "title": "American Revolution: Primary Source Pack",
+    "subject": "U.S. History",
+    "price": 12.5,
+    "oldPrice": 16,
+    "rating": 4.9,
+    "reviews": 128,
+    "sales": 1840,
+    "tags": [
+      "primary sources",
+      "middle school",
+      "printable"
+    ],
+    "cover": "/covers-hi/american-revolution-source-pack.png",
+    "blurb": "Bring the founding era to life with carefully chosen voices from the Revolution. Students weigh evidence, compare perspectives, and build a claim they can defend.",
+    "includes": [
+      "32-page printable student workbook PDF",
+      "8 annotated primary source excerpts",
+      "Teacher answer key with sample responses",
+      "Editable Google Slides lesson deck",
+      "4-page assessment and rubric",
+      "Vocabulary cards and timeline activity"
+    ]
+  },
+  {
+    "id": "cc-02",
+    "slug": "civil-war-perspectives",
+    "title": "Civil War: Perspectives & Turning Points",
+    "subject": "U.S. History",
+    "price": 14,
+    "oldPrice": 18,
+    "rating": 4.8,
+    "reviews": 96,
+    "sales": 1320,
+    "tags": [
+      "civil war",
+      "analysis",
+      "grades 7-10"
+    ],
+    "cover": "/covers-hi/civil-war-perspectives.png",
+    "blurb": "Move beyond a dates-and-battles approach with sources that reveal the people and choices behind the conflict. Structured analysis prompts help every learner connect turning points to lasting change.",
+    "includes": [
+      "38-page student packet PDF",
+      "10 primary source and map activities",
+      "Complete answer key",
+      "Editable lesson slides",
+      "6-page unit test with key",
+      "Differentiated reading support sheets"
+    ]
+  },
+  {
+    "id": "cc-03",
+    "slug": "civil-rights-movement-inquiry",
+    "title": "Civil Rights Movement Inquiry Unit",
+    "subject": "U.S. History",
+    "price": 18,
+    "oldPrice": 24,
+    "rating": 5,
+    "reviews": 142,
+    "sales": 2210,
+    "tags": [
+      "civil rights",
+      "inquiry",
+      "project"
+    ],
+    "cover": "/covers-hi/civil-rights-movement-inquiry.png",
+    "blurb": "Students investigate how ordinary people organized for extraordinary change through speeches, photographs, and firsthand accounts. A clear inquiry arc ends with a polished evidence-based museum exhibit.",
+    "includes": [
+      "46-page inquiry workbook PDF",
+      "12 source cards with guiding questions",
+      "Teacher guide and full answer key",
+      "Editable exhibit-planning templates",
+      "8-page assessment rubric pack",
+      "3 editable presentation slide layouts",
+      "Family-facing project overview"
+    ]
+  },
+  {
+    "id": "cc-04",
+    "slug": "ancient-egypt-civilization",
+    "title": "Ancient Egypt: Civilization Study",
+    "subject": "World History",
+    "price": 11,
+    "oldPrice": 14.5,
+    "rating": 4.7,
+    "reviews": 84,
+    "sales": 1090,
+    "tags": [
+      "ancient history",
+      "stations",
+      "grades 5-8"
+    ],
+    "cover": "/covers-hi/ancient-egypt-civilization.png",
+    "blurb": "Take students from the Nile to the afterlife with vivid, readable stations built for active discovery. Each task connects a fascinating artifact to the society that made it.",
+    "includes": [
+      "30-page printable station booklet PDF",
+      "7 artifact analysis station cards",
+      "Teacher answer key",
+      "Editable station direction slides",
+      "5-page quiz with answer key",
+      "Student reflection and exit ticket sheets"
+    ]
+  },
+  {
+    "id": "cc-05",
+    "slug": "world-war-two-global-conflict",
+    "title": "World War II: A Global Conflict",
+    "subject": "World History",
+    "price": 16.5,
+    "oldPrice": 21,
+    "rating": 4.9,
+    "reviews": 117,
+    "sales": 1675,
+    "tags": [
+      "world war two",
+      "maps",
+      "sources"
+    ],
+    "cover": "/covers/wwii.svg",
+    "blurb": "Help students see the global scope of World War II through maps, testimony, and turning-point investigations. Thoughtful framing makes complex events accessible while keeping human experience at the center.",
+    "includes": [
+      "42-page student unit PDF",
+      "9 map and source analysis tasks",
+      "Teacher guide with answer key",
+      "Editable lecture and review slides",
+      "7-page unit assessment with key",
+      "Timeline and vocabulary review cards"
+    ]
+  },
+  {
+    "id": "cc-06",
+    "slug": "silk-road-cultural-exchange",
+    "title": "The Silk Road: Exchange & Encounter",
+    "subject": "World History",
+    "price": 9.5,
+    "oldPrice": 12,
+    "rating": 4.8,
+    "reviews": 73,
+    "sales": 910,
+    "tags": [
+      "trade",
+      "culture",
+      "project based"
+    ],
+    "cover": "/covers/silk-road.svg",
+    "blurb": "Trace the movement of goods, beliefs, and inventions across a network that linked distant communities. A hands-on route challenge turns cultural exchange into an experience students remember.",
+    "includes": [
+      "26-page student activity PDF",
+      "6 route and trade simulation cards",
+      "Answer key and teacher setup guide",
+      "Editable map annotation file",
+      "4-page assessment with key",
+      "Printable merchant role cards"
+    ]
+  },
+  {
+    "id": "cc-07",
+    "slug": "social-psychology-classroom-lab",
+    "title": "Social Psychology: Classroom Lab",
+    "subject": "Psychology",
+    "price": 13.5,
+    "oldPrice": 17,
+    "rating": 4.9,
+    "reviews": 105,
+    "sales": 1410,
+    "tags": [
+      "social psychology",
+      "experiments",
+      "high school"
+    ],
+    "cover": "/covers/social-psychology.svg",
+    "blurb": "Make classic social psychology concepts tangible with ethical, classroom-safe mini investigations. Students gather observations, examine bias, and practice explaining behavior with evidence.",
+    "includes": [
+      "34-page lab workbook PDF",
+      "5 classroom-safe investigation protocols",
+      "Teacher answer key and discussion notes",
+      "Editable data collection sheets",
+      "6-page concept check with key",
+      "Consent and debriefing scripts"
+    ]
+  },
+  {
+    "id": "cc-08",
+    "slug": "brain-and-behavior-unit",
+    "title": "Brain & Behavior: Intro Psychology",
+    "subject": "Psychology",
+    "price": 15,
+    "oldPrice": 19.5,
+    "rating": 4.8,
+    "reviews": 92,
+    "sales": 1180,
+    "tags": [
+      "neuroscience",
+      "brain",
+      "intro psychology"
+    ],
+    "cover": "/covers/brain.svg",
+    "blurb": "Give students a clear visual foundation for neurons, brain regions, and the ways biology shapes behavior. Short retrieval tasks and case studies keep the science active and connected to everyday life.",
+    "includes": [
+      "40-page illustrated student packet PDF",
+      "8 brain diagram and case study activities",
+      "Teacher answer key",
+      "Editable slide deck with 28 slides",
+      "5-page review and test with key",
+      "Printable neuron and brain-region cards"
+    ]
+  },
+  {
+    "id": "cc-09",
+    "slug": "developmental-psychology-through-life",
+    "title": "Developmental Psychology: Through Life",
+    "subject": "Psychology",
+    "price": 12,
+    "oldPrice": 15.5,
+    "rating": 4.7,
+    "reviews": 68,
+    "sales": 870,
+    "tags": [
+      "development",
+      "case studies",
+      "psychology"
+    ],
+    "cover": "/covers/development.svg",
+    "blurb": "Explore how people grow and change through carefully scaffolded cases from infancy to adulthood. Students compare major theories and use them to interpret realistic situations.",
+    "includes": [
+      "32-page case study workbook PDF",
+      "7 lifespan scenario cards",
+      "Teacher guide and answer key",
+      "Editable comparison chart files",
+      "4-page unit quiz with key",
+      "Theory review and vocabulary sheets"
+    ]
+  },
+  {
+    "id": "cc-10",
+    "slug": "psychology-exam-review-toolkit",
+    "title": "Psychology Exam Review Toolkit",
+    "subject": "Exam Prep",
+    "price": 19,
+    "oldPrice": 25,
+    "rating": 5,
+    "reviews": 156,
+    "sales": 2490,
+    "tags": [
+      "exam review",
+      "psychology",
+      "study skills"
+    ],
+    "cover": "/covers/exam-psych.svg",
+    "blurb": "Turn scattered revision into a confident plan with retrieval practice, topic checks, and timed writing support. Students can see what they know and target what needs another look.",
+    "includes": [
+      "58-page exam review workbook PDF",
+      "12 topic-based retrieval quizzes",
+      "Complete answer key and explanations",
+      "Editable revision planner spreadsheet",
+      "6 timed-response prompts with rubric",
+      "Printable flashcards for 90 key terms",
+      "Teacher progress tracker"
+    ]
+  },
+  {
+    "id": "cc-11",
+    "slug": "u-s-history-exam-cram",
+    "title": "U.S. History Exam Cram & Practice",
+    "subject": "Exam Prep",
+    "price": 17.5,
+    "oldPrice": 23,
+    "rating": 4.9,
+    "reviews": 121,
+    "sales": 1930,
+    "tags": [
+      "U.S. history",
+      "exam prep",
+      "practice"
+    ],
+    "cover": "/covers/exam-us.svg",
+    "blurb": "Build exam-day fluency with focused content reviews, source-based practice, and realistic timed tasks. Every question includes a clear key so students can learn from each attempt.",
+    "includes": [
+      "52-page review and practice PDF",
+      "10 source-based question sets",
+      "Answer key with worked examples",
+      "Editable study schedule spreadsheet",
+      "2 full-length practice sections",
+      "Printable chronology and concept cards"
+    ]
+  },
+  {
+    "id": "cc-12",
+    "slug": "world-history-exam-essentials",
+    "title": "World History Exam Essentials",
+    "subject": "Exam Prep",
+    "price": 16,
+    "oldPrice": 20.5,
+    "rating": 4.8,
+    "reviews": 89,
+    "sales": 1260,
+    "tags": [
+      "world history",
+      "exam prep",
+      "review"
+    ],
+    "cover": "/covers/exam-world.svg",
+    "blurb": "Review the big patterns in world history while sharpening the evidence skills exam questions demand. Compact topic maps and purposeful practice make revision manageable in class or at home.",
+    "includes": [
+      "48-page exam essentials PDF",
+      "8 thematic review maps",
+      "Teacher answer key and scoring notes",
+      "Editable revision slides",
+      "2 timed source analysis tasks",
+      "Printable self-check tracker"
+    ]
+  }
 ]
