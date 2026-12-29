@@ -1,0 +1,9 @@
+One defect, found by looking at the live page with a search applied: the catalogue heading still says "12 thoughtfully made downloads" when the filter has reduced the grid to 3 cards. The count is hardcoded in the shell markup.
+
+Fix it properly:
+1. Give the count element an id (keep the class `product-total`).
+2. Render the count from the currently filtered and sorted list, with correct plural: "12 thoughtfully made downloads", "3 thoughtfully made downloads", "1 thoughtfully made download".
+3. Update it on every search keystroke, subject chip click and sort change — not only on first paint.
+4. Also hide the section heading count and show the empty state when zero results, and confirm the empty state message appears.
+
+Then run `npm run build` and commit with a message that names the defect. Report the before/after strings for the query "civil" (3 matches) and for a query with 1 match.

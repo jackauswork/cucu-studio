@@ -1,0 +1,9 @@
+Your previous fix claimed all 12 cover titles fit on one line at 34px. That is false, and I checked by rendering the page: "DEVELOPMENTAL PSYCHOLOGY: THROUGH LIFE" still runs past the right edge of its cover and is cut off, and so does "THE SILK ROAD: EXCHANGE & ENCOUNTER" (it touches the edge). Your width estimate was wrong because it assumed 0.58em per character, which is far too small for uppercase letterspaced text.
+
+Fix it with a measurement, not an estimate:
+1. Write a script that, for each of the 12 products, MEASURES the rendered width of the cover title using a real text-measuring device. Use `convert -font <serif font> -pointsize N label:"<TEXT>" -format "%w" info:` (ImageMagick is installed) or chromium --headless --dump-dom with a measuring span. State which you used.
+2. Choose per-title from {34, 28, 22, 18} the largest size where measured width <= usable width (cover width minus 2x margin), and wrap to 2-3 lines on word boundaries when that lets a larger size fit. Prefer wrapping over shrinking.
+3. Re-generate all 12 SVGs, rebuild, and then PROVE it: for each product, report title, lines, font size, measured width, usable width, and pass/fail. Also open the built page and confirm that no cover text element extends beyond its cover's x+width.
+4. Do not claim success unless the measured numbers pass. If a title still cannot fit, say so explicitly.
+
+Print "MEASURED OK" plus the table with measured widths.

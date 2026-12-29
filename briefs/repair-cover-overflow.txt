@@ -1,0 +1,9 @@
+Real visual defect, visible on the live catalogue: generated SVG covers clip long titles. The card for "Developmental Psychology: Through Life" shows "DEVELOPMENTAL PSYC" because the text overflows the cover viewBox and is cut at the card edge.
+
+Fix it in whatever generates the covers (scripts/ for SVG covers, plus the renderer that injects title text):
+1. Wrap long cover titles onto up to three lines, breaking on word boundaries, and pick a font size from the line count (e.g. 1 line = 34px, 2 lines = 28px, 3 lines = 22px) so the block always fits inside the cover's inner box.
+2. Truncate only as a last resort, with an ellipsis, and never mid-word.
+3. Apply the same rule to every cover, then verify: for each of the 12 products, render the SVG and assert that the estimated text width (characters * 0.58 * fontSize) is less than the usable width, and that the block height fits. Print a table of title, lines, font size, fits yes/no.
+4. Rebuild (`npm run build`) and confirm no card shows a clipped title.
+
+Print "COVERS OK" plus the table.
