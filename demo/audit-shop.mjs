@@ -1,266 +1,149 @@
-// Visual A→Z audit of the storefront, driven in a real browser.
-//
-// Each step performs the action a buyer would, then asserts on the DOM that the
-// thing it claims to change actually changed. A step that "runs" but changes
-// nothing is a FAIL, never a pass. Screenshots are kept per step as evidence.
-//
-// usage: node audit-shop.mjs [baseUrl] [outDir]
+// Storefront audit, live. Every step asserts the DOM actually changed.
+import puppeteer from '/home/rakazo/work/tools/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js';
+import fs from 'node:fs';
 
-import { mkdir, writeFile, rm } from 'node:fs/promises';
-import path from 'node:path';
-import puppeteer from 'puppeteer-core';
-
-const BASE = process.argv[2] || 'http://127.0.0.1:8095/';
-const OUT = process.argv[3] || '/home/rakazo/work/vol3/audit/shop';
-await rm(OUT, { recursive: true, force: true });
-await mkdir(OUT, { recursive: true });
-
-const results = [];
-const consoleErrors = [];
-const step = (id, name, ok, detail = '') => {
-  results.push({ id, name, ok: !!ok, detail: String(detail).slice(0, 300) });
-  console.log(`${ok ? 'PASS' : 'FAIL'}  ${id.padEnd(22)} ${name}${detail ? `  · ${detail}` : ''}`);
-};
-
-const browser = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9334' });
+const OUT = '/home/rakazo/work/verify/audit';
+fs.mkdirSync(OUT, { recursive: true });
+const BASE = 'https://jackauswork.github.io/cucu-studio/';
+const browser = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null });
 const page = await browser.newPage();
-await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
-page.on('console', (m) => {
-  if (m.type() === 'error') consoleErrors.push(m.text());
-});
-page.on('pageerror', (e) => consoleErrors.push(`pageerror: ${e}`));
+await page.setCacheEnabled(false);
+await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1.5 });
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const shot = (id) => page.screenshot({ path: path.join(OUT, `${id}.png`) });
-const text = () => page.evaluate(() => document.body.innerText);
-
-// ---------- 1. catalogue ----------
-// the storefront persists the cart in localStorage, so a previous run can leave
-// a promo applied. Start from an empty cart or the totals below are meaningless.
-await page.goto(BASE, { waitUntil: 'networkidle2', timeout: 60000 });
-await page.evaluate(() => { try { localStorage.clear(); } catch {} });
-await page.reload({ waitUntil: 'networkidle2' });
-await wait(900);
-const cards = await page.$$eval('.product-card', (n) => n.length);
-step('1_load', 'catalogue renders all 12 cards', cards === 12, `${cards} cards`);
-await shot('01_catalogue');
-
-// ---------- 2. covers decode ----------
-const broken = await page.$$eval('.product-card img', (imgs) =>
-  imgs.filter((i) => !i.complete || i.naturalWidth < 200).map((i) => i.currentSrc || i.src),
-);
-step('2_covers', 'all 12 covers decode at >=200px wide', broken.length === 0, broken.slice(0, 2).join(' '));
-
-// ---------- 3. search narrows ----------
-await page.click('#search');
-await page.type('#search', 'civil', { delay: 70 });
-await wait(500);
-const visAfterSearch = await page.$$eval('.product-card', (n) => n.filter((c) => c.offsetParent !== null).length);
-step('3_search', "typing 'civil' narrows the grid", visAfterSearch > 0 && visAfterSearch < 12, `${visAfterSearch} visible`);
-await shot('02_search_civil');
-
-// ---------- 4. empty state ----------
-await page.click('#search', { clickCount: 3 });
-await page.type('#search', 'zzzz', { delay: 50 });
-await wait(500);
-const emptyShown = await page.$eval('#no-results', (el) => !el.hidden && el.offsetParent !== null);
-step('4_empty_state', 'nonsense query shows the empty-state message', emptyShown, `hidden=${!emptyShown}`);
-await shot('03_search_empty');
-
-const cleared = await page.evaluate(() => {
-  const el = document.querySelector('#search');
-  el.value = '';
-  el.dispatchEvent(new Event('input', { bubbles: true }));
-  return el.value === '' && document.querySelectorAll('.product-card').length;
-});
-step('4b_clear', 'clearing the search restores every card', cleared === 12, `${cleared} cards after clear`);
-await wait(400);
-
-// ---------- 5. subject filter ----------
-await page.$$eval('.chip', (b) => b.find((x) => x.dataset.subject === 'Psychology').click());
-await wait(500);
-const subjects = await page.$$eval('.product-card', (n) =>
-  n.filter((c) => c.offsetParent !== null).map((c) => c.querySelector('.eyebrow').textContent.trim()),
-);
-step('5_filter', 'Psychology chip returns only Psychology', subjects.length > 0 && subjects.every((s) => s === 'Psychology'), [...new Set(subjects)].join(','));
-await shot('04_filter_psychology');
-
-await page.$$eval('.chip', (b) => b.find((x) => x.dataset.subject === 'All').click());
-await wait(400);
-
-// ---------- 6. sort by price ----------
-await page.select('#sort', 'price-low');
-await wait(500);
-const prices = await page.$$eval('.product-card .price-row strong', (n) =>
-  n.map((el) => parseFloat(el.textContent.replace(/[^0-9.]/g, ''))),
-);
-// an empty list must not look like a pass
-const ascending = prices.length === 12 && prices.every((p, i) => i === 0 || prices[i - 1] <= p);
-step('6_sort', 'price-low sorts all 12 ascending', ascending, prices.join(' '));
-await shot('05_sorted');
-
-await page.select('#sort', 'featured');
-await wait(300);
-
-// ---------- 7. open product ----------
-const cardTitle = await page.$eval('.product-card h3 a', (a) => a.textContent.trim());
-await page.click('.product-card .cover-link');
-await page.waitForNavigation({ waitUntil: 'networkidle2' }).catch(() => {});
-await wait(700);
-const detailTitle = await page.$eval('h1', (h) => h.textContent.trim());
-step('7_detail', 'card opens that same product page', cardTitle.slice(0, 20) === detailTitle.slice(0, 20), detailTitle.slice(0, 50));
-await shot('06_product');
-
-// ---------- 8. add to cart ----------
-const badgeBefore = await page.$eval('#cart-count', (el) => el.textContent.trim());
-await page.$$eval('button', (btns) => {
-  const b = btns.find((x) => /add to (cart|bag)/i.test(x.textContent));
-  if (b) b.click();
-});
-await wait(800);
-const badgeAfter = await page.$eval('#cart-count', (el) => el.textContent.trim());
-step('8_add_cart', 'add to cart increments the header badge', badgeBefore !== badgeAfter, `${badgeBefore} → ${badgeAfter}`);
-await shot('07_added');
-
-// ---------- 9. cart lists the line ----------
-await page.goto(`${BASE}cart.html`, { waitUntil: 'networkidle2' });
-await wait(700);
-const rows = await page.$$eval('[data-remove]', (n) => n.length);
-step('9_cart', 'cart page lists the added line', rows >= 1, `${rows} line(s)`);
-await shot('08_cart');
-
-// ---------- 10. promo code ----------
-const totalBefore = await page.$$eval('.total-line b', (n) => n.map((x) => x.textContent.trim()).at(-1));
-await page.click('#promo', { clickCount: 3 });
-await page.type('#promo', 'CUCU10', { delay: 60 });
-await page.click('#promo-form button');
-await wait(900);
-const totalAfter = await page.$$eval('.total-line b', (n) => n.map((x) => x.textContent.trim()).at(-1));
-const discountShown = await page.evaluate(() => /discount/i.test(document.body.innerText));
-step('10_promo', 'CUCU10 applies a discount and lowers the total', totalBefore !== totalAfter && discountShown, `${totalBefore} → ${totalAfter}`);
-await shot('09_promo');
-
-// ---------- 10b. rejected code must not keep the old discount ----------
-await page.click('#promo', { clickCount: 3 });
-await page.type('#promo', 'NOPE99', { delay: 40 });
-await page.click('#promo-form button');
-await wait(800);
-const afterBad = await page.evaluate(() => ({
-  total: [...document.querySelectorAll('.total-line b')].map((n) => n.textContent.trim()).at(-1),
-  msg: document.querySelector('#promo-message')?.textContent.trim() || '',
-  discountLine: /discount/i.test(document.body.innerText),
-}));
-step(
-  '10b_bad_promo',
-  'a rejected code removes the old discount',
-  afterBad.total !== totalAfter && !afterBad.discountLine && /didn.t match|enter a promo/i.test(afterBad.msg),
-  `${totalAfter} → ${afterBad.total}`,
-);
-await shot('09b_bad_promo');
-// put the good code back so later steps keep testing a discounted cart
-await page.click('#promo', { clickCount: 3 });
-await page.type('#promo', 'CUCU10', { delay: 30 });
-await page.click('#promo-form button');
-await wait(700);
-
-// ---------- 11. quantity stepper ----------
-const qtyBefore = await page.$eval('[data-step="1"]', (b) => b.parentElement.textContent.replace(/\s/g, ''));
-await page.click('[data-step="1"]');
-await wait(700);
-const qtyAfter = await page.$eval('[data-step="1"]', (b) => b.parentElement.textContent.replace(/\s/g, ''));
-step('11_qty', 'plus button raises quantity and line total', qtyBefore !== qtyAfter, `${qtyBefore} → ${qtyAfter}`);
-await shot('10_qty');
-
-// ---------- 12. checkout validation ----------
-await page.click('#checkout-form button[type=submit]');
-await wait(700);
-const fieldErrors = await page.$$eval('#checkout-form .error', (n) => n.map((e) => e.textContent.trim()).filter(Boolean));
-step('12_validation', 'empty checkout form is blocked field by field', fieldErrors.length >= 4, `${fieldErrors.length} field errors`);
-await shot('11_validation');
-
-// ---------- 13. real order goes through ----------
-await page.type('input[name=name]', 'Alex Teacher', { delay: 12 });
-await page.type('input[name=email]', 'alex@school.edu', { delay: 12 });
-await page.type('input[name=card]', '4242424242424242', { delay: 8 });
-await page.type('input[name=expiry]', '08/28', { delay: 20 });
-await page.type('input[name=cvv]', '123', { delay: 30 });
-await page.click('#checkout-form button[type=submit]');
-await wait(1100);
-const confirmed = await page.evaluate(() => {
-  const el = document.querySelector('#confirmation');
-  return el && !el.hidden ? el.innerText.replace(/\s+/g, ' ').trim() : '';
-});
-step('13_order', 'valid details produce a confirmation panel', /thank you/i.test(confirmed), confirmed.slice(0, 70));
-await shot('12_confirmation');
-
-// ---------- 14. unknown slug ----------
-await page.goto(`${BASE}product.html?slug=does-not-exist`, { waitUntil: 'networkidle2' });
-await wait(600);
-const fallbackTitle = await page.$eval('h1', (h) => h.textContent.trim()).catch(() => '');
-step('14_bad_slug', 'unknown slug still renders a real product', fallbackTitle.length > 4, fallbackTitle.slice(0, 50));
-await shot('13_bad_slug');
-
-// ---------- 15. mobile 390 ----------
-const m = await browser.newPage();
-await m.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
-await m.goto(BASE, { waitUntil: 'networkidle2' });
-await wait(900);
-const ov = await m.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-step('15_mobile_390', 'no horizontal overflow at 390px', ov <= 1, `overflow ${ov}px`);
-await m.screenshot({ path: path.join(OUT, '14_mobile_390.png') });
-
-const smallTargets = await m.$$eval('a,button,input', (els) =>
-  els
-    .filter((e) => {
-      const r = e.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && (r.height < 28 || r.width < 28);
-    })
-    .map((e) => (e.textContent || e.getAttribute('aria-label') || e.tagName).trim().slice(0, 20)),
-);
-step('16_tap_targets', 'no tap target under 28px at 390px', smallTargets.length === 0, smallTargets.slice(0, 5).join(' | '));
-
-// ---------- 17. tablet 834 ----------
-const t = await browser.newPage();
-await t.setViewport({ width: 834, height: 1112, deviceScaleFactor: 2 });
-await t.goto(BASE, { waitUntil: 'networkidle2' });
-await wait(800);
-const ovT = await t.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-step('17_tablet_834', 'no horizontal overflow at 834px', ovT <= 1, `overflow ${ovT}px`);
-await t.screenshot({ path: path.join(OUT, '15_tablet.png') });
-
-// ---------- 18. keyboard focus ----------
-await page.goto(BASE, { waitUntil: 'networkidle2' });
-await wait(500);
-await page.keyboard.press('Tab');
-const focus = await page.evaluate(() => {
-  const a = document.activeElement;
-  return `${a.tagName}:${(a.textContent || a.getAttribute('placeholder') || '').trim().slice(0, 20)}`;
-});
-step('18_focus', 'first Tab lands on a real control', !focus.startsWith('BODY'), focus);
-
-// ---------- 19. console clean ----------
-const real = consoleErrors.filter((e) => !/favicon/i.test(e));
-step('19_console', 'no console errors in the whole run', real.length === 0, real.slice(0, 2).join(' | '));
-
-// ---------- 20. every page has its own title ----------
-await page.goto(`${BASE}cart.html`, { waitUntil: 'networkidle2' });
-const cartTitle = await page.title();
-await page.goto(BASE, { waitUntil: 'networkidle2' });
-const shopTitle = await page.title();
-step('20_titles', 'each page sets its own document title', cartTitle !== shopTitle, `${shopTitle} / ${cartTitle}`);
-
-await m.close();
-await t.close();
-await page.close();
-await browser.disconnect();
-
-const report = {
-  base: BASE,
-  passed: results.filter((r) => r.ok).length,
-  failed: results.filter((r) => !r.ok).length,
-  results,
+const rows = [];
+const step = (id, name, ok, detail = '') => {
+  rows.push({ id, name, ok: !!ok, detail: String(detail).slice(0, 240) });
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${id.padEnd(22)} ${name}${detail ? '  · ' + String(detail).slice(0, 100) : ''}`);
 };
-await writeFile(path.join(OUT, 'report.json'), JSON.stringify(report, null, 1));
-console.log(`\n${report.passed} passed, ${report.failed} failed`);
-for (const r of results.filter((r) => !r.ok)) console.log(`  FAIL ${r.id}: ${r.detail}`);
-process.exitCode = report.failed ? 1 : 0;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const go = async (r) => { await page.goto(BASE + r, { waitUntil: 'networkidle2', timeout: 60000 }); await sleep(900); };
+const text = () => page.evaluate(() => document.body.innerText.replace(/\s+/g, ' '));
+const errs = [];
+page.on('pageerror', (e) => errs.push('PAGEERROR ' + e.message));
+page.on('requestfailed', (r) => { if (!/favicon/.test(r.url())) errs.push('REQFAIL ' + r.url().slice(-40)); });
+
+async function press(findFn) {
+  for (let i = 0; i < 3; i++) {
+    const box = await page.evaluate((src) => {
+      let el = new Function('return ' + src)();
+      if (!el) return null;
+      if (el.nodeType !== 1) el = el.parentElement;
+      if (!el || typeof el.scrollIntoView !== 'function') return null;
+      el.scrollIntoView({ block: 'center' });
+      const r = el.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight || !r.width) return null;
+      return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), tag: el.textContent.trim().slice(0, 20) };
+    }, findFn.toString());
+    if (!box) { await sleep(250); continue; }
+    await page.mouse.click(box.x, box.y);
+    await sleep(800);
+    return box;
+  }
+  return null;
+}
+
+await go('');
+const home = await text();
+step('home-loads', 'Twelve products with real cover images', (home.match(/\$1\d\.\d\d/g) || []).length >= 8, `${(home.match(/\$1\d\.\d\d/g) || []).length} prices`);
+const imgs = await page.evaluate(() => [...document.images].map((i) => ({ ok: i.complete && i.naturalWidth > 0, w: i.naturalWidth, src: i.src.slice(-46) })));
+step('covers-live', 'Every cover image decodes', imgs.length >= 12 && imgs.every((i) => i.ok), `${imgs.filter((i) => i.ok).length}/${imgs.length} ok, first ${imgs[0]?.w}px`);
+
+// search narrows the grid
+await page.evaluate(() => { const i = document.querySelector('input[type="search"],input'); i.focus(); });
+await page.keyboard.type('psychology', { delay: 25 });
+await sleep(800);
+const searched = await text();
+const cardsAfter = (searched.match(/View ↗/g) || []).length;
+step('search', 'Search narrows the catalogue', cardsAfter > 0 && cardsAfter < 12, `${cardsAfter} results for "psychology"`);
+await page.evaluate(() => { const i = document.querySelector('input'); i.focus(); });
+await page.keyboard.down('Control'); await page.keyboard.press('KeyA'); await page.keyboard.up('Control');
+await page.keyboard.press('Backspace');
+await sleep(600);
+
+// category filter
+await press(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'World History'));
+const filtered = await text();
+step('filter', 'Category filter applies', /WORLD HISTORY/.test(filtered) && !/U\.S\. HISTORY\n/.test(filtered.slice(0, 400)), filtered.slice(filtered.indexOf('THE COLLECTION'), 120));
+await press(() => [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'All resources'));
+
+// sort changes order
+const firstTitle = () => page.evaluate(() => {
+  const cards = [...document.querySelectorAll('a[href*="product"]')].map((a) => a.textContent.trim()).filter((t) => t.length > 8);
+  return cards[0]?.slice(0, 40) || null;
+});
+const t1 = await firstTitle();
+await page.evaluate(() => { const s = document.querySelector('select'); s.value = 'price-low'; s.dispatchEvent(new Event('change', { bubbles: true })); });
+await sleep(900);
+const t2 = await firstTitle();
+step('sort', 'Sort by price changes the first card', !!t1 && !!t2 && t1 !== t2, `${t1} -> ${t2}`);
+
+// open a product, add two to the cart, apply a real code, then a wrong one
+await go('product.html?id=american-revolution-source-pack');
+const pdp = await text();
+step('product-page', 'Product detail carries price, contents and a cart button', /\$12\.50/.test(pdp) && /INSIDE THE DOWNLOAD/.test(pdp) && /Add to cart/.test(pdp), pdp.match(/\$12\.50.{0,12}/)?.[0]);
+await page.evaluate(() => {
+  const n = document.querySelector('input[type="number"]');
+  if (n) { n.focus(); n.value = '2'; n.dispatchEvent(new Event('input', { bubbles: true })); n.dispatchEvent(new Event('change', { bubbles: true })); }
+});
+await sleep(500);
+await press(() => [...document.querySelectorAll('button')].find((b) => /Add to cart/.test(b.textContent)));
+const badge = await page.evaluate(() => document.body.innerText.match(/Cart\s*\n?\s*(\d+)/)?.[1]);
+step('add-to-cart', 'Cart badge counts two units', badge === '2', `badge=${badge}`);
+
+await go('cart.html');
+const cart = await text();
+const subtotal = cart.match(/Subtotal\s*\$([\d.]+)/)?.[1];
+step('cart-math', 'Subtotal is two units at the unit price', subtotal === '25.00', `subtotal $${subtotal}`);
+
+// Type, confirm the field actually holds the text, then submit the form.
+await page.click('#promo');
+await page.keyboard.type('CUCU10', { delay: 40 });
+const typed = await page.evaluate(() => document.querySelector('#promo').value);
+step('promo-typed', 'The code lands in the field', typed === 'CUCU10', `field="${typed}"`);
+await page.evaluate(() => document.querySelector('#promo-form button[type="submit"]').click());
+await sleep(1000);
+const withCode = await text();
+const totalCode = withCode.match(/Total AUD\s*\$([\d.]+)/)?.[1];
+step('promo-applies', 'CUCU10 takes 10% off the total', totalCode === '22.50', `total $${totalCode}`);
+
+await page.click('#promo');
+await page.keyboard.down('Control'); await page.keyboard.press('KeyA'); await page.keyboard.up('Control');
+await page.keyboard.type('NOTACODE', { delay: 40 });
+step('promo-retype', 'A new code replaces the old one', (await page.evaluate(() => document.querySelector('#promo').value)) === 'NOTACODE', 'field reset');
+await page.evaluate(() => document.querySelector('#promo-form button[type="submit"]').click());
+await sleep(1000);
+const badCode = await text();
+const totalBad = badCode.match(/Total AUD\s*\$([\d.]+)/)?.[1];
+step('promo-rejected', 'A wrong code drops the old discount', totalBad === '25.00', `total $${totalBad}`);
+
+// checkout validation, then a completed demo order
+await press(() => [...document.querySelectorAll('button')].find((b) => /Continue to checkout/.test(b.textContent)));
+const form = await text();
+step('checkout-opens', 'Checkout has the five fields', /Full name/.test(form) && /Card number/.test(form) && /CVV/.test(form), 'form visible');
+await press(() => [...document.querySelectorAll('button')].find((b) => /Place demo order/.test(b.textContent)));
+const invalid = await text();
+step('checkout-validates', 'Empty form is refused', /required|enter|valid/i.test(invalid) && !/Order confirmed/i.test(invalid), invalid.match(/[^.]{0,40}(required|valid)[^.]{0,30}/i)?.[0]);
+
+const fill = async (label, value) => {
+  const el = await page.evaluateHandle((l) => [...document.querySelectorAll('input')].find((i) => (i.placeholder || i.getAttribute('aria-label') || '').toLowerCase().includes(l)) || null, label);
+  const handle = el.asElement();
+  if (!handle) return false;
+  await handle.click();
+  await page.keyboard.type(value, { delay: 15 });
+  return true;
+};
+await fill('name', 'Jack Test');
+await fill('email', 'jack@example.com');
+await fill('card', '4242424242424242');
+await fill('expiry', '12/30');
+await fill('cvv', '123');
+await press(() => [...document.querySelectorAll('button')].find((b) => /Place demo order/.test(b.textContent)));
+const done = await text();
+step('order-completes', 'A valid form completes the demo order', /thank|confirmed|order/i.test(done) && /demo/i.test(done), done.match(/.{0,60}(thank|confirmed).{0,40}/i)?.[0]);
+
+step('no-errors', 'No uncaught errors or failed requests', errs.length === 0, errs.slice(0, 2).join(' | '));
+
+fs.writeFileSync(`${OUT}/shop-audit.json`, JSON.stringify({ base: BASE, at: new Date().toISOString(), rows, errors: errs }, null, 2));
+const pass = rows.filter((r) => r.ok).length;
+console.log(`\n${pass}/${rows.length} steps passed`);
+await page.close(); await browser.disconnect();

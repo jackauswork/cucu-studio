@@ -1,133 +1,103 @@
 {
- "base": "http://127.0.0.1:8094/cucu-studio/",
- "passed": 21,
- "failed": 0,
- "results": [
-  {
-   "id": "1_load",
-   "name": "catalogue renders all 12 cards",
-   "ok": true,
-   "detail": "12 cards"
-  },
-  {
-   "id": "2_covers",
-   "name": "all 12 covers decode at >=200px wide",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "id": "3_search",
-   "name": "typing 'civil' narrows the grid",
-   "ok": true,
-   "detail": "3 visible"
-  },
-  {
-   "id": "4_empty_state",
-   "name": "nonsense query shows the empty-state message",
-   "ok": true,
-   "detail": "hidden=false"
-  },
-  {
-   "id": "4b_clear",
-   "name": "clearing the search restores every card",
-   "ok": true,
-   "detail": "12 cards after clear"
-  },
-  {
-   "id": "5_filter",
-   "name": "Psychology chip returns only Psychology",
-   "ok": true,
-   "detail": "Psychology"
-  },
-  {
-   "id": "6_sort",
-   "name": "price-low sorts all 12 ascending",
-   "ok": true,
-   "detail": "9.5 11 12 12.5 13.5 14 15 16 16.5 17.5 18 19"
-  },
-  {
-   "id": "7_detail",
-   "name": "card opens that same product page",
-   "ok": true,
-   "detail": "American Revolution: Primary Source Pack"
-  },
-  {
-   "id": "8_add_cart",
-   "name": "add to cart increments the header badge",
-   "ok": true,
-   "detail": "0 → 1"
-  },
-  {
-   "id": "9_cart",
-   "name": "cart page lists the added line",
-   "ok": true,
-   "detail": "1 line(s)"
-  },
-  {
-   "id": "10_promo",
-   "name": "CUCU10 applies a discount and lowers the total",
-   "ok": true,
-   "detail": "$12.50 → $11.25"
-  },
-  {
-   "id": "11_qty",
-   "name": "plus button raises quantity and line total",
-   "ok": true,
-   "detail": "−1+ → −2+"
-  },
-  {
-   "id": "12_validation",
-   "name": "empty checkout form is blocked field by field",
-   "ok": true,
-   "detail": "5 field errors"
-  },
-  {
-   "id": "13_order",
-   "name": "valid details produce a confirmation panel",
-   "ok": true,
-   "detail": "✓ ORDER COMPLETE Thank you, Alex. Your demo order is confirmed. Downlo"
-  },
-  {
-   "id": "14_bad_slug",
-   "name": "unknown slug still renders a real product",
-   "ok": true,
-   "detail": "American Revolution: Primary Source Pack"
-  },
-  {
-   "id": "15_mobile_390",
-   "name": "no horizontal overflow at 390px",
-   "ok": true,
-   "detail": "overflow 0px"
-  },
-  {
-   "id": "16_tap_targets",
-   "name": "no tap target under 28px at 390px",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "id": "17_tablet_834",
-   "name": "no horizontal overflow at 834px",
-   "ok": true,
-   "detail": "overflow 0px"
-  },
-  {
-   "id": "18_focus",
-   "name": "first Tab lands on a real control",
-   "ok": true,
-   "detail": "A:ccCuc Cu StudioTEACH"
-  },
-  {
-   "id": "19_console",
-   "name": "no console errors in the whole run",
-   "ok": true,
-   "detail": ""
-  },
-  {
-   "id": "20_titles",
-   "name": "each page sets its own document title",
-   "ok": true,
-   "detail": "Cuc Cu Studio — Teacher resources / Your cart — Cuc Cu Studio"
-  }
- ]
+  "base": "https://jackauswork.github.io/cucu-studio/",
+  "at": "2026-12-30T05:49:44.019Z",
+  "rows": [
+    {
+      "id": "home-loads",
+      "name": "Twelve products with real cover images",
+      "ok": true,
+      "detail": "18 prices"
+    },
+    {
+      "id": "covers-live",
+      "name": "Every cover image decodes",
+      "ok": true,
+      "detail": "12/12 ok, first 1024px"
+    },
+    {
+      "id": "search",
+      "name": "Search narrows the catalogue",
+      "ok": true,
+      "detail": "4 results for \"psychology\""
+    },
+    {
+      "id": "filter",
+      "name": "Category filter applies",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "sort",
+      "name": "Sort by price changes the first card",
+      "ok": true,
+      "detail": "American Revolution: Primary Source Pack -> The Silk Road: Exchange & Encounter"
+    },
+    {
+      "id": "product-page",
+      "name": "Product detail carries price, contents and a cart button",
+      "ok": true,
+      "detail": "$12.50 $16.00 SAVE"
+    },
+    {
+      "id": "add-to-cart",
+      "name": "Cart badge counts two units",
+      "ok": true,
+      "detail": "badge=2"
+    },
+    {
+      "id": "cart-math",
+      "name": "Subtotal is two units at the unit price",
+      "ok": true,
+      "detail": "subtotal $25.00"
+    },
+    {
+      "id": "promo-typed",
+      "name": "The code lands in the field",
+      "ok": true,
+      "detail": "field=\"CUCU10\""
+    },
+    {
+      "id": "promo-applies",
+      "name": "CUCU10 takes 10% off the total",
+      "ok": true,
+      "detail": "total $22.50"
+    },
+    {
+      "id": "promo-retype",
+      "name": "A new code replaces the old one",
+      "ok": true,
+      "detail": "field reset"
+    },
+    {
+      "id": "promo-rejected",
+      "name": "A wrong code drops the old discount",
+      "ok": true,
+      "detail": "total $25.00"
+    },
+    {
+      "id": "checkout-opens",
+      "name": "Checkout has the five fields",
+      "ok": true,
+      "detail": "form visible"
+    },
+    {
+      "id": "checkout-validates",
+      "name": "Empty form is refused",
+      "ok": true,
+      "detail": " Card fields are validated locally and never sent an"
+    },
+    {
+      "id": "order-completes",
+      "name": "A valid form completes the demo order",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "no-errors",
+      "name": "No uncaught errors or failed requests",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": []
 }
